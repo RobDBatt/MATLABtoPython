@@ -79,3 +79,106 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px 200px;
 }
+
+.site-wordmark-research {
+  display: none;
+}
+
+body:has(.research-home) {
+  --research-paper: #f5f6f3;
+  --research-panel: #eff1ee;
+  --research-ink: #151b24;
+  --research-muted: #46515d;
+  --research-rule: #89939c;
+  --research-blue: #203fb3;
+  --research-highlight: #dbe4ff;
+  background-color: var(--research-paper);
+  color: var(--research-ink);
+}
+
+body:has(.research-home)::before {
+  content: none;
+}
+
+body:has(.research-home) :is(.site-nav, .site-footer) {
+  background-color: var(--research-paper);
+  border-color: var(--research-rule);
+}
+
+body:has(.research-home) .site-footer {
+  background-color: var(--research-panel);
+  margin-top: 1.4rem;
+}
+
+body:has(.research-home) :is(.site-nav, .site-footer) :is(a, h2, p, li, div) {
+  color: inherit;
+}
+
+body:has(.research-home) .site-footer-copyright {
+  border-color: var(--research-rule);
+}
+
+body:has(.research-home) .site-nav button {
+  color: var(--research-blue);
+}
+
+body:has(.research-home) :is(.site-nav, .site-footer) a:hover,
+body:has(.research-home) .site-nav button:hover {
+  color: var(--research-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+body:has(.research-home) :is(.site-nav, .site-footer) > div:first-child {
+  max-width: calc(70rem + 3rem);
+}
+
+body:has(.research-home) .site-wordmark-default {
+  display: none;
+}
+
+body:has(.research-home) .site-wordmark-research {
+  display: inline;
+  font: 800 1.25rem var(--font-dm-sans), sans-serif;
+  letter-spacing: -.05em;
+}
+
+body:has(.research-home) .site-wordmark-research > span {
+  color: var(--research-blue);
+}
+
+body:has(.research-home) .email-capture-inline input {
+  background: #fff;
+  border-color: var(--research-rule);
+  color: var(--research-ink);
+  max-width: 100%;
+}
+
+body:has(.research-home) .email-capture-inline button {
+  background: var(--research-blue);
+}
+
+body:has(.research-home) .email-capture-inline button:hover {
+  background: #17318b;
+}
+
+body:has(.research-home) .email-capture-inline [role="status"] {
+  color: var(--research-ink);
+}
+
+body:has(.research-home) :is(.site-nav, .site-footer, .email-capture-inline) :is(a, button, input):focus-visible {
+  outline: 2px solid var(--research-blue);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@media (max-width: 42rem) {
+  body:has(.research-home) :is(.site-nav, .site-footer) > div:first-child {
+    padding-inline: 1rem;
+  }
+
+  body:has(.research-home) .site-nav > div > div {
+    gap: .35rem 1rem;
+    padding-block: .15rem;
+  }
+}

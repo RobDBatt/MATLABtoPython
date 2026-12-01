@@ -58,9 +58,10 @@ export function EmailCapture({
 
   if (variant === 'inline' || variant === 'footer') {
     return (
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 text-sm flex-wrap">
+      <form onSubmit={handleSubmit} className="email-capture-inline flex items-center gap-2 text-sm flex-wrap">
         <input
           type="email"
+          aria-label="Email address"
           required
           value={email}
           onChange={e => setEmail(e.target.value)}
@@ -76,7 +77,7 @@ export function EmailCapture({
           {state === 'submitting' ? '…' : state === 'success' ? '✓' : cta}
         </button>
         {msg && (
-          <span className={`text-xs ${state === 'success' ? 'text-[#10b981]' : 'text-[#ef4444]'}`}>
+          <span role="status" className={`text-xs ${state === 'success' ? 'text-[#10b981]' : 'text-[#ef4444]'}`}>
             {msg}
           </span>
         )}
@@ -94,6 +95,7 @@ export function EmailCapture({
       <form onSubmit={handleSubmit} className="flex gap-2">
         <input
           type="email"
+          aria-label="Email address"
           required
           value={email}
           onChange={e => setEmail(e.target.value)}
