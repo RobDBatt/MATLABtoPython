@@ -68,20 +68,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       />
       <article>
         <header className="mb-10">
-          <time className="text-xs text-slate-500 font-[family-name:var(--font-jetbrains)]">
+          <time className="text-xs text-muted font-mono">
             {article.publishedAt}
           </time>
-          <h1 className="font-[family-name:var(--font-syne)] text-3xl lg:text-4xl font-bold text-slate-900 mt-2 leading-tight">
+          <h1 className="tracking-tight text-3xl lg:text-4xl font-bold text-ink mt-2 leading-tight">
             {article.title}
           </h1>
-          <p className="text-slate-600 mt-4 text-lg">
+          <p className="text-muted mt-4 text-lg">
             {article.description}
           </p>
         </header>
 
         {/* CTA top */}
-        <div className="mb-10 px-4 py-3 bg-orange-50 border border-orange-200 rounded-lg">
-          <a href="/convert" className="text-orange-600 hover:text-orange-500 text-sm font-medium transition-colors">
+        <div className="mb-10 px-4 py-3 bg-highlight border border-accent/35 rounded-sm">
+          <a href="/convert" className="text-accent hover:text-accent text-sm font-medium transition-colors">
             Try the converter free (50 lines, no account) →
           </a>
         </div>
@@ -90,25 +90,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="space-y-8">
           {article.sections.map((section, i) => (
             <section key={i}>
-              <h2 className="font-[family-name:var(--font-syne)] text-xl font-semibold text-slate-900 mb-3">
+              <h2 className="tracking-tight text-xl font-semibold text-ink mb-3">
                 {section.heading}
               </h2>
-              <div className="text-slate-600 text-sm leading-relaxed space-y-4">
+              <div className="text-muted text-sm leading-relaxed space-y-4">
                 {section.body.split('\n\n').map((paragraph, j) => {
                   // Handle bold markers
                   if (paragraph.startsWith('**') || paragraph.includes('**')) {
                     return (
                       <p key={j} dangerouslySetInnerHTML={{
                         __html: paragraph
-                          .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-700">$1</strong>')
-                          .replace(/`(.+?)`/g, '<code class="text-orange-600 font-[family-name:var(--font-jetbrains)] text-xs bg-gray-50 px-1 py-0.5 rounded">$1</code>')
+                          .replace(/\*\*(.+?)\*\*/g, '<strong class="text-ink">$1</strong>')
+                          .replace(/`(.+?)`/g, '<code class="text-accent font-mono text-xs bg-panel px-1 py-0.5 rounded">$1</code>')
                       }} />
                     )
                   }
                   return (
                     <p key={j} dangerouslySetInnerHTML={{
                       __html: paragraph
-                        .replace(/`(.+?)`/g, '<code class="text-orange-600 font-[family-name:var(--font-jetbrains)] text-xs bg-gray-50 px-1 py-0.5 rounded">$1</code>')
+                        .replace(/`(.+?)`/g, '<code class="text-accent font-mono text-xs bg-panel px-1 py-0.5 rounded">$1</code>')
                     }} />
                   )
                 })}
@@ -121,11 +121,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="mt-12 text-center">
           <a
             href="/convert"
-            className="inline-block px-8 py-3 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-500 transition-colors"
+            className="inline-block px-8 py-3 bg-accent text-white font-medium rounded-sm hover:bg-accent-hover transition-colors"
           >
             Start converting
           </a>
-          <p className="text-slate-500 text-xs mt-2">
+          <p className="text-muted text-xs mt-2">
             Free for 50 lines. No account required.
           </p>
         </div>

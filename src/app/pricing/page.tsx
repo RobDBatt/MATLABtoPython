@@ -127,55 +127,55 @@ export default function PricingPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="mb-12">
-        <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold text-[#eef0f4] mb-3">
+        <h1 className="tracking-tight text-3xl font-bold text-ink mb-3">
           Simple, honest pricing
         </h1>
-        <p className="text-[#9aa1ac] max-w-lg text-sm leading-relaxed">
+        <p className="text-muted max-w-lg text-sm leading-relaxed">
           Free for small conversions. Pay only when you need more lines
           or file upload. No surprise fees. A commercial MATLAB seat runs ~$860+/year
           on subscription — far more with toolboxes — so a month of Pro pays for itself fast.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid md:grid-cols-3 gap-5">
         {tiers.map((tier) => (
           <div
             key={tier.name}
-            className={`relative flex flex-col p-6 rounded-lg border transition-colors ${
+            className={`relative flex flex-col p-6 rounded-sm border transition-colors ${
               tier.highlight
-                ? 'border-[#d9662b] bg-[#1b1e26]'
-                : 'border-[#2a2e3a] bg-[#1b1e26] hover:border-[#3a3f4d]'
+                ? 'border-accent bg-accent/5'
+                : 'border-rule bg-panel hover:border-rule-strong'
             }`}
           >
             {tier.highlight && (
-              <div className="absolute -top-3 left-5 px-3 py-0.5 bg-[#d9662b] text-white text-xs font-medium rounded-full">
+              <div className="absolute -top-3 left-5 px-3 py-0.5 bg-accent text-white text-xs font-medium rounded-full">
                 Recommended
               </div>
             )}
 
             <div className="mb-4">
-              <h2 className="text-[#eef0f4] font-semibold text-base">{tier.name}</h2>
-              <p className="text-[#5a5f6b] text-xs mt-1">{tier.description}</p>
+              <h2 className="text-ink font-semibold text-base">{tier.name}</h2>
+              <p className="text-muted text-xs mt-1">{tier.description}</p>
             </div>
 
             <div className="mb-6">
-              <span className="font-[family-name:var(--font-syne)] text-3xl font-bold text-[#eef0f4]">
+              <span className="tracking-tight text-3xl font-bold text-ink">
                 {tier.price}
               </span>
               {tier.period && (
-                <span className="text-[#5a5f6b] text-xs ml-1">{tier.period}</span>
+                <span className="text-muted text-xs ml-1">{tier.period}</span>
               )}
             </div>
 
             <ul className="space-y-2 mb-6 flex-1">
               {tier.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-xs text-[#9aa1ac]">
-                  <span className="text-[#10b981] mt-0.5 shrink-0">+</span>
+                <li key={f} className="flex items-start gap-2 text-xs text-muted">
+                  <span className="text-success mt-0.5 shrink-0">+</span>
                   {f}
                 </li>
               ))}
               {tier.limits.map((l) => (
-                <li key={l} className="flex items-start gap-2 text-xs text-[#5a5f6b]">
+                <li key={l} className="flex items-start gap-2 text-xs text-muted">
                   <span className="mt-0.5 shrink-0">–</span>
                   {l}
                 </li>
@@ -185,16 +185,16 @@ export default function PricingPage() {
             <button
               onClick={() => handleCheckout(tier.planKey)}
               disabled={loading === tier.planKey}
-              className={`block w-full text-center py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`block w-full text-center py-2.5 rounded-sm text-sm font-medium transition-colors ${
                 tier.highlight
-                  ? 'bg-[#d9662b] text-white hover:bg-[#b8541f]'
-                  : 'border border-[#3a3f4d] text-[#9aa1ac] hover:border-[#d9662b]/50 hover:text-[#eef0f4]'
+                  ? 'bg-accent text-white hover:bg-accent-hover'
+                  : 'border border-rule-strong text-muted hover:border-accent/50 hover:text-ink'
               } disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {loading === tier.planKey ? 'Loading...' : tier.cta}
             </button>
             {isLoaded && !isSignedIn && tier.planKey !== 'free' && (
-              <p className="mt-2 text-[11px] leading-snug text-[#5a5f6b]">
+              <p className="mt-2 text-[11px] leading-snug text-muted">
                 No account needed first. Stripe asks for your email, and you
                 sign in with a code sent to it.
               </p>
@@ -205,7 +205,7 @@ export default function PricingPage() {
 
       {/* FAQ */}
       <div className="mt-20 max-w-2xl">
-        <h2 className="font-[family-name:var(--font-syne)] text-xl font-semibold text-[#eef0f4] mb-8">
+        <h2 className="tracking-tight text-xl font-semibold text-ink mb-8">
           Common questions
         </h2>
         <div className="space-y-6 text-sm">
@@ -231,9 +231,9 @@ export default function PricingPage() {
               a: 'Signal Processing (scipy.signal), Statistics (scipy.stats), Image Processing (scikit-image), Optimization (scipy.optimize), Control Systems (python-control), Symbolic Math (SymPy), Wavelets (PyWavelets), and Curve Fitting (scipy.interpolate).',
             },
           ].map(({ q, a }) => (
-            <div key={q} className="border-l border-[#2a2e3a] pl-4">
-              <h3 className="text-[#eef0f4] font-medium mb-1.5">{q}</h3>
-              <p className="text-[#9aa1ac] leading-relaxed">{a}</p>
+            <div key={q} className="border-l border-rule pl-4">
+              <h3 className="text-ink font-medium mb-1.5">{q}</h3>
+              <p className="text-muted leading-relaxed">{a}</p>
             </div>
           ))}
         </div>

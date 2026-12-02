@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { TOOLBOXES, getToolbox } from '../toolbox-data'
@@ -30,75 +31,75 @@ export default async function ToolboxPage({ params }: { params: Promise<{ slug: 
     <div className="mx-auto max-w-6xl px-6 py-16">
       {/* Header */}
       <div className="mb-8">
-        <a href="/toolboxes" className="text-slate-500 text-sm hover:text-slate-700 transition-colors mb-4 inline-block">
+        <Link href="/toolboxes" className="text-muted text-sm hover:text-ink transition-colors mb-4 inline-block">
           Toolboxes
-        </a>
+        </Link>
         <div className="flex items-center gap-3 mb-2 flex-wrap">
-          <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold text-slate-900">
+          <h1 className="tracking-tight text-3xl font-bold text-ink">
             {tb.matlabName} → {tb.pythonLib}
           </h1>
           <span
             className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
               tb.autoConverted
-                ? 'bg-green-50 text-green-700 border border-green-200'
-                : 'bg-amber-50 text-amber-700 border border-amber-200'
+                ? 'bg-success-soft text-success border border-success/30'
+                : 'bg-warning-soft text-warning border border-warning/35'
             }`}
           >
             {tb.autoConverted ? 'Auto-converted' : 'Migration guide'}
           </span>
         </div>
-        <p className="text-slate-600 max-w-2xl">{tb.description}</p>
+        <p className="text-muted max-w-2xl">{tb.description}</p>
         {!tb.autoConverted && (
-          <p className="text-slate-600 max-w-2xl mt-3 text-sm bg-amber-50 border border-amber-200 rounded-lg p-3">
-            <strong className="text-amber-700">Not auto-converted.</strong> These constructs
+          <p className="text-muted max-w-2xl mt-3 text-sm bg-warning-soft border border-warning/35 rounded-sm p-3">
+            <strong className="text-warning">Not auto-converted.</strong> These constructs
             have no 1:1 Python equivalent, so the converter won&apos;t rewrite them — it flags
-            each one with a <code className="text-amber-700">{`# TODO:`}</code> comment pointing
+            each one with a <code className="text-warning">{`# TODO:`}</code> comment pointing
             to the equivalents below. Use this page as a hand-migration reference.
           </p>
         )}
       </div>
 
       {/* Install */}
-      <div className="mb-8 p-4 bg-gray-50 border border-gray-200 rounded-lg">
-        <div className="text-slate-500 text-xs mb-1">Install</div>
-        <code className="text-orange-600 font-[family-name:var(--font-jetbrains)] text-sm">
+      <div className="mb-8 p-4 bg-panel border border-rule rounded-sm">
+        <div className="text-muted text-xs mb-1">Install</div>
+        <code className="text-accent font-mono text-sm">
           {tb.installCmd}
         </code>
       </div>
 
       {/* CTA */}
       <div className="mb-8">
-        <a
+        <Link
           href="/convert"
-          className="inline-block px-5 py-2 bg-orange-600 text-white text-sm font-medium rounded-lg hover:bg-orange-500 transition-colors"
+          className="inline-block px-5 py-2 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
         >
           {tb.autoConverted ? `Convert ${tb.name} code now` : 'Convert your MATLAB code'}
-        </a>
+        </Link>
       </div>
 
       {/* Mapping Table */}
-      <div className="border border-gray-200 rounded-lg overflow-hidden">
-        <table className="w-full text-sm">
+      <div className="border border-rule rounded-sm overflow-x-auto">
+        <table className="w-full min-w-[34rem] text-sm">
           <thead>
-            <tr className="bg-gray-50 text-left">
-              <th className="px-4 py-3 text-slate-600 font-medium">MATLAB</th>
-              <th className="px-4 py-3 text-slate-600 font-medium">Python</th>
-              <th className="px-4 py-3 text-slate-600 font-medium">Note</th>
+            <tr className="bg-panel text-left">
+              <th className="px-4 py-3 text-muted font-medium">MATLAB</th>
+              <th className="px-4 py-3 text-muted font-medium">Python</th>
+              <th className="px-4 py-3 text-muted font-medium">Note</th>
             </tr>
           </thead>
           <tbody>
             {tb.mappings.map((m, i) => (
               <tr
                 key={i}
-                className="border-t border-gray-200 hover:bg-gray-50"
+                className="border-t border-rule hover:bg-panel"
               >
-                <td className="px-4 py-2.5 font-[family-name:var(--font-jetbrains)] text-amber-600 text-xs">
+                <td className="px-4 py-2.5 font-mono text-warning text-xs">
                   {m.matlab}
                 </td>
-                <td className="px-4 py-2.5 font-[family-name:var(--font-jetbrains)] text-green-600 text-xs">
+                <td className="px-4 py-2.5 font-mono text-success text-xs">
                   {m.python}
                 </td>
-                <td className="px-4 py-2.5 text-slate-500 text-xs">
+                <td className="px-4 py-2.5 text-muted text-xs">
                   {m.note || ''}
                 </td>
               </tr>
@@ -109,17 +110,17 @@ export default async function ToolboxPage({ params }: { params: Promise<{ slug: 
 
       {/* Bottom CTA */}
       <div className="mt-12 text-center">
-        <p className="text-slate-600 mb-4">
+        <p className="text-muted mb-4">
           {tb.autoConverted
             ? `The converter automatically detects ${tb.name} functions and adds the correct imports.`
             : `The converter flags ${tb.name} constructs with a # TODO comment and links here, so you always know exactly what needs a hand-port — never silently broken code.`}
         </p>
-        <a
+        <Link
           href="/convert"
-          className="inline-block px-6 py-2.5 bg-orange-600 text-white text-sm font-medium rounded-lg hover:bg-orange-500 transition-colors"
+          className="inline-block px-6 py-2.5 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
         >
           Try the converter
-        </a>
+        </Link>
       </div>
     </div>
   )

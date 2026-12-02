@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { EXAMPLES, getExample, getAllExampleSlugs } from '@/content/examples'
@@ -53,8 +54,8 @@ export default async function ExamplePage({
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
-      <nav className="text-xs text-slate-500 mb-6">
-        <a href="/examples" className="hover:text-orange-600">← All examples</a>
+      <nav className="text-xs text-muted mb-6">
+        <Link href="/examples" className="hover:text-accent">← All examples</Link>
       </nav>
 
       <header className="mb-8">
@@ -62,43 +63,43 @@ export default async function ExamplePage({
           {example.tags.map(tag => (
             <span
               key={tag}
-              className="px-2 py-0.5 bg-gray-100 border border-gray-200 rounded text-xs text-slate-500 font-[family-name:var(--font-jetbrains)]"
+              className="px-2 py-0.5 bg-panel-header border border-rule rounded text-xs text-muted font-mono"
             >
               {tag}
             </span>
           ))}
         </div>
-        <h1 className="font-[family-name:var(--font-syne)] text-3xl font-bold text-slate-900 mb-3 leading-tight">
+        <h1 className="tracking-tight text-3xl font-bold text-ink mb-3 leading-tight">
           {example.title}
         </h1>
-        <p className="text-slate-600">{example.summary}</p>
+        <p className="text-muted">{example.summary}</p>
       </header>
 
-      <section className="mb-8 text-sm text-slate-700 leading-relaxed">
+      <section className="mb-8 text-sm text-ink leading-relaxed">
         <p>{example.context}</p>
       </section>
 
       {/* Side-by-side */}
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         {/* MATLAB */}
-        <div className="rounded-lg border border-gray-200 bg-slate-950 overflow-hidden">
-          <div className="px-3 py-2 bg-slate-800 text-slate-300 text-xs font-mono flex items-center justify-between">
+        <div className="rounded-sm border border-rule bg-editor overflow-hidden">
+          <div className="px-3 py-2 bg-panel-header text-ink text-xs font-mono flex items-center justify-between">
             <span>MATLAB source</span>
-            <span className="text-slate-500">{matlabLineCount} lines</span>
+            <span className="text-muted">{matlabLineCount} lines</span>
           </div>
-          <pre className="p-4 text-sm text-slate-100 overflow-x-auto font-[family-name:var(--font-jetbrains)] whitespace-pre-wrap">
+          <pre className="p-4 text-sm text-ink overflow-x-auto font-mono whitespace-pre-wrap">
             {example.matlab}
           </pre>
         </div>
         {/* Python */}
-        <div className="rounded-lg border border-gray-200 bg-slate-950 overflow-hidden">
-          <div className="px-3 py-2 bg-slate-800 text-slate-300 text-xs font-mono flex items-center justify-between">
+        <div className="rounded-sm border border-rule bg-editor overflow-hidden">
+          <div className="px-3 py-2 bg-panel-header text-ink text-xs font-mono flex items-center justify-between">
             <span>Python output (converter-generated)</span>
-            <span className="text-slate-500">
+            <span className="text-muted">
               {pythonLineCount} lines · {flagCount} flag{flagCount === 1 ? '' : 's'}
             </span>
           </div>
-          <pre className="p-4 text-sm text-slate-100 overflow-x-auto font-[family-name:var(--font-jetbrains)] whitespace-pre-wrap">
+          <pre className="p-4 text-sm text-ink overflow-x-auto font-mono whitespace-pre-wrap">
             {result.python}
           </pre>
         </div>
@@ -106,14 +107,14 @@ export default async function ExamplePage({
 
       {/* Flags (if any) */}
       {result.report.flags.length > 0 && (
-        <div className="mb-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm">
-          <div className="text-slate-900 font-medium mb-2">
+        <div className="mb-8 rounded-sm border border-warning/35 bg-warning-soft p-4 text-sm">
+          <div className="text-ink font-medium mb-2">
             Converter flags ({result.report.flags.length})
           </div>
-          <ul className="space-y-2 text-slate-700">
+          <ul className="space-y-2 text-ink">
             {result.report.flags.slice(0, 8).map((flag, i) => (
               <li key={i} className="flex gap-2">
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase bg-amber-200 text-amber-900 shrink-0 h-fit">
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase bg-warning-soft text-warning shrink-0 h-fit">
                   {flag.type}
                 </span>
                 <span>
@@ -122,7 +123,7 @@ export default async function ExamplePage({
               </li>
             ))}
             {result.report.flags.length > 8 && (
-              <li className="text-xs text-slate-500">
+              <li className="text-xs text-muted">
                 ...and {result.report.flags.length - 8} more.
               </li>
             )}
@@ -132,20 +133,20 @@ export default async function ExamplePage({
 
       {/* Notes */}
       {example.notes && (
-        <div className="mb-10 p-4 rounded-lg border border-gray-200 bg-gray-50 text-sm text-slate-700">
-          <div className="font-medium text-slate-900 mb-1">Implementation notes</div>
+        <div className="mb-10 p-4 rounded-sm border border-rule bg-panel text-sm text-ink">
+          <div className="font-medium text-ink mb-1">Implementation notes</div>
           {example.notes}
         </div>
       )}
 
       {example.slug === 'ode45-differential-equation' && (
-        <p className="-mt-6 mb-10 text-xs text-slate-500">
+        <p className="-mt-6 mb-10 text-xs text-muted">
           References:{' '}
-          <a href="https://www.mathworks.com/help/matlab/ref/ode45.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-700">
+          <a href="https://www.mathworks.com/help/matlab/ref/ode45.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
             MathWorks ode45 documentation
           </a>
           {' · '}
-          <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-700">
+          <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
             SciPy solve_ivp documentation
           </a>
         </p>
@@ -153,27 +154,27 @@ export default async function ExamplePage({
 
       {/* CTA */}
       <div className="my-10 text-center">
-        <a
+        <Link
           href="/convert"
-          className="inline-block px-6 py-3 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-500 transition-colors"
+          className="inline-block px-6 py-3 bg-accent text-white font-medium rounded-sm hover:bg-accent-hover transition-colors"
         >
           Try it on your own MATLAB
-        </a>
-        <p className="text-slate-500 text-xs mt-2">
+        </Link>
+        <p className="text-muted text-xs mt-2">
           Free for 50 lines. Same converter that produced the Python above.
         </p>
       </div>
 
       {/* Prev / Next */}
-      <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-6 mt-12">
+      <div className="grid grid-cols-2 gap-3 border-t border-rule pt-6 mt-12">
         <div>
           {prevExample && (
             <a
               href={`/examples/${prevExample.slug}`}
-              className="block p-4 rounded-lg border border-gray-200 hover:border-orange-400 transition-colors"
+              className="block p-4 rounded-sm border border-rule hover:border-accent transition-colors"
             >
-              <div className="text-xs text-slate-500 mb-1">← Previous example</div>
-              <div className="text-slate-900 font-medium text-sm">{prevExample.title}</div>
+              <div className="text-xs text-muted mb-1">← Previous example</div>
+              <div className="text-ink font-medium text-sm">{prevExample.title}</div>
             </a>
           )}
         </div>
@@ -181,10 +182,10 @@ export default async function ExamplePage({
           {nextExample && (
             <a
               href={`/examples/${nextExample.slug}`}
-              className="block p-4 rounded-lg border border-gray-200 hover:border-orange-400 transition-colors text-right"
+              className="block p-4 rounded-sm border border-rule hover:border-accent transition-colors text-right"
             >
-              <div className="text-xs text-slate-500 mb-1">Next example →</div>
-              <div className="text-slate-900 font-medium text-sm">{nextExample.title}</div>
+              <div className="text-xs text-muted mb-1">Next example →</div>
+              <div className="text-ink font-medium text-sm">{nextExample.title}</div>
             </a>
           )}
         </div>
