@@ -74,7 +74,7 @@ const featuredToolboxes = ['signal-processing', 'statistics', 'optimization'].ma
 
 export default function Home() {
   return (
-    <div className={`research-home ${styles.home}`}>
+    <div className={styles.home}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}

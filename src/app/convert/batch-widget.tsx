@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useCallback } from 'react'
 import JSZip from 'jszip'
 import { useUser } from '@clerk/nextjs'
@@ -130,41 +131,41 @@ export function BatchWidget() {
 
   if (!isSignedIn) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-gray-50 p-8 text-center">
-        <p className="text-slate-600 mb-4">Batch conversion requires a Team-tier account.</p>
-        <a
+      <div className="rounded-sm border border-rule bg-panel p-8 text-center">
+        <p className="text-muted mb-4">Batch conversion requires a Team-tier account.</p>
+        <Link
           href="/sign-in?redirect_url=/convert"
-          className="inline-block px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-500"
+          className="inline-block px-6 py-2 bg-accent text-white rounded-sm hover:bg-accent-hover"
         >
           Sign in
-        </a>
+        </Link>
       </div>
     )
   }
 
   if (!isTeam) {
     return (
-      <div className="rounded-lg border border-orange-300 bg-orange-50 p-8 text-center">
-        <h3 className="font-semibold text-slate-900 mb-2">Batch conversion is a Team-tier feature</h3>
-        <p className="text-slate-600 mb-4">
+      <div className="rounded-sm border border-accent/50 bg-highlight p-8 text-center">
+        <h3 className="font-semibold text-ink mb-2">Batch conversion is a Team-tier feature</h3>
+        <p className="text-muted mb-4">
           Upload a folder of .m files and get a zip of converted .py files back, with a per-file
           conversion report. $79/month for up to 100,000 lines.
         </p>
-        <a
+        <Link
           href="/pricing"
-          className="inline-block px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-500"
+          className="inline-block px-6 py-2 bg-accent text-white rounded-sm hover:bg-accent-hover"
         >
           See pricing
-        </a>
+        </Link>
       </div>
     )
   }
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-8 text-center">
+      <div className="rounded-sm border border-dashed border-rule-strong bg-panel p-8 text-center">
         <label className="inline-block cursor-pointer">
-          <span className="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-500">
+          <span className="px-6 py-2 bg-accent text-white rounded-sm hover:bg-accent-hover">
             Select .m files
           </span>
           <input
@@ -175,38 +176,38 @@ export function BatchWidget() {
             onChange={handleFileSelect}
           />
         </label>
-        <p className="text-xs text-slate-500 mt-3">
+        <p className="text-xs text-muted mt-3">
           Select multiple files with Ctrl-click (Cmd-click on Mac). Each file goes through the
           converter one at a time, counted against your Team-tier line quota.
         </p>
       </div>
 
       {progress.length > 0 && (
-        <div className="rounded-lg border border-gray-200 overflow-hidden">
-          <div className="px-4 py-2 bg-gray-100 text-sm font-medium text-slate-700 flex items-center justify-between">
+        <div className="rounded-sm border border-rule overflow-hidden">
+          <div className="px-4 py-2 bg-panel-header text-sm font-medium text-ink flex items-center justify-between">
             <span>Files ({progress.length})</span>
             <button
               onClick={handleConvertAll}
               disabled={running || files.length === 0}
-              className="px-3 py-1 bg-orange-600 text-white text-sm rounded disabled:opacity-40 hover:bg-orange-500"
+              className="px-3 py-1 bg-accent text-white text-sm rounded disabled:opacity-40 hover:bg-accent-hover"
             >
               {running ? 'Converting…' : 'Convert all'}
             </button>
           </div>
-          <ul className="divide-y divide-gray-200 max-h-80 overflow-auto bg-white">
+          <ul className="divide-y divide-rule max-h-80 overflow-auto bg-white">
             {progress.map((p, i) => (
               <li key={i} className="px-4 py-2 flex items-center justify-between text-sm">
-                <span className="font-mono truncate text-slate-700">{p.name}</span>
+                <span className="font-mono truncate text-ink">{p.name}</span>
                 <span className="ml-4 shrink-0">
-                  {p.status === 'pending' && <span className="text-slate-400">queued</span>}
-                  {p.status === 'converting' && <span className="text-amber-600">converting…</span>}
+                  {p.status === 'pending' && <span className="text-muted">queued</span>}
+                  {p.status === 'converting' && <span className="text-warning">converting…</span>}
                   {p.status === 'done' && (
-                    <span className="text-emerald-600">
+                    <span className="text-success">
                       {p.lineCount} lines · {p.flagCount} flags
                     </span>
                   )}
                   {p.status === 'error' && (
-                    <span className="text-rose-600" title={p.message}>
+                    <span className="text-danger" title={p.message}>
                       error
                     </span>
                   )}
@@ -218,12 +219,12 @@ export function BatchWidget() {
       )}
 
       {downloadUrl && summary && (
-        <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-4 flex items-center justify-between">
-          <span className="text-sm text-emerald-900">{summary}</span>
+        <div className="rounded-sm border border-success/40 bg-success-soft p-4 flex items-center justify-between">
+          <span className="text-sm text-success">{summary}</span>
           <a
             href={downloadUrl}
             download="matlab-to-python-batch.zip"
-            className="px-4 py-2 bg-emerald-600 text-white text-sm rounded hover:bg-emerald-500"
+            className="px-4 py-2 bg-success text-white text-sm rounded hover:bg-success"
           >
             Download zip
           </a>

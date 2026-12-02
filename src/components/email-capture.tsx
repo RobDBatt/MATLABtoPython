@@ -58,7 +58,7 @@ export function EmailCapture({
 
   if (variant === 'inline' || variant === 'footer') {
     return (
-      <form onSubmit={handleSubmit} className="email-capture-inline flex items-center gap-2 text-sm flex-wrap">
+      <form onSubmit={handleSubmit} className="flex items-center gap-2 text-sm flex-wrap">
         <input
           type="email"
           aria-label="Email address"
@@ -67,17 +67,17 @@ export function EmailCapture({
           onChange={e => setEmail(e.target.value)}
           placeholder="you@company.com"
           disabled={state === 'submitting' || state === 'success'}
-          className="px-3 py-1.5 border border-[#3a3f4d] rounded bg-[#15171d] text-[#eef0f4] placeholder:text-[#5a5f6b] w-44 focus:outline-none focus:ring-1 focus:ring-[#d9662b]"
+          className="px-3 py-1.5 border border-rule-strong rounded-sm bg-editor text-ink placeholder:text-muted w-44 max-w-full focus:outline-none focus:ring-1 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={state === 'submitting' || state === 'success'}
-          className="px-3 py-1.5 bg-[#d9662b] text-white rounded hover:bg-[#b8541f] disabled:opacity-40 shrink-0 transition-colors text-sm"
+          className="px-3 py-1.5 bg-accent text-white rounded hover:bg-accent-hover disabled:opacity-40 shrink-0 transition-colors text-sm"
         >
           {state === 'submitting' ? '…' : state === 'success' ? '✓' : cta}
         </button>
         {msg && (
-          <span role="status" className={`text-xs ${state === 'success' ? 'text-[#10b981]' : 'text-[#ef4444]'}`}>
+          <span role="status" className={`text-xs ${state === 'success' ? 'text-success' : 'text-danger'}`}>
             {msg}
           </span>
         )}
@@ -87,11 +87,11 @@ export function EmailCapture({
 
   // card variant
   return (
-    <div className="rounded-lg border border-[#2a2e3a] bg-[#1b1e26] p-6">
-      <h3 className="font-[family-name:var(--font-syne)] text-lg font-semibold text-[#eef0f4] mb-1">
+    <div className="rounded-sm border border-rule bg-panel p-6">
+      <h3 className="tracking-tight text-lg font-semibold text-ink mb-1">
         {headline}
       </h3>
-      <p className="text-sm text-[#9aa1ac] mb-4 leading-relaxed">{sub}</p>
+      <p className="text-sm text-muted mb-4 leading-relaxed">{sub}</p>
       <form onSubmit={handleSubmit} className="flex gap-2">
         <input
           type="email"
@@ -101,18 +101,18 @@ export function EmailCapture({
           onChange={e => setEmail(e.target.value)}
           placeholder="you@company.com"
           disabled={state === 'submitting' || state === 'success'}
-          className="flex-1 min-w-0 px-4 py-2 border border-[#3a3f4d] bg-[#15171d] rounded text-[#eef0f4] placeholder:text-[#5a5f6b] focus:outline-none focus:ring-1 focus:ring-[#d9662b]"
+          className="flex-1 min-w-0 px-4 py-2 border border-rule-strong bg-editor rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={state === 'submitting' || state === 'success'}
-          className="px-5 py-2 bg-[#d9662b] text-white rounded hover:bg-[#b8541f] disabled:opacity-40 font-medium transition-colors"
+          className="px-5 py-2 bg-accent text-white rounded hover:bg-accent-hover disabled:opacity-40 font-medium transition-colors"
         >
           {state === 'submitting' ? 'Saving…' : state === 'success' ? 'Done ✓' : cta}
         </button>
       </form>
       {msg && (
-        <p className={`mt-3 text-sm ${state === 'success' ? 'text-[#10b981]' : 'text-[#ef4444]'}`}>
+        <p className={`mt-3 text-sm ${state === 'success' ? 'text-success' : 'text-danger'}`}>
           {msg}
         </p>
       )}

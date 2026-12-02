@@ -30,8 +30,8 @@ export function RelatedLinks({
 }) {
   if (links.length === 0) return null
   return (
-    <section className="mt-12 border-t border-gray-200 pt-8">
-      <h2 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">
+    <section className="mt-12 border-t border-rule pt-8">
+      <h2 className="text-sm font-semibold text-ink uppercase tracking-wider mb-4">
         {heading}
       </h2>
       <div className="grid md:grid-cols-2 gap-3">
@@ -39,18 +39,18 @@ export function RelatedLinks({
           <a
             key={link.href}
             href={link.href}
-            className="group block p-4 bg-gray-50 border border-gray-200 rounded-lg hover:border-orange-400 transition-colors"
+            className="group block p-4 bg-panel border border-rule rounded-sm hover:border-accent transition-colors"
           >
             {link.kind && (
-              <div className="text-[10px] uppercase tracking-wider text-orange-600 font-[family-name:var(--font-jetbrains)] mb-1">
+              <div className="text-[10px] uppercase tracking-wider text-accent font-mono mb-1">
                 {KIND_LABELS[link.kind]}
               </div>
             )}
-            <div className="text-slate-900 font-medium text-sm group-hover:text-orange-600 transition-colors">
+            <div className="text-ink font-medium text-sm group-hover:text-accent transition-colors">
               {link.title}
             </div>
             {link.caption && (
-              <div className="text-slate-500 text-xs mt-1">{link.caption}</div>
+              <div className="text-muted text-xs mt-1">{link.caption}</div>
             )}
           </a>
         ))}

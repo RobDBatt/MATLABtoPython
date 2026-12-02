@@ -22,10 +22,10 @@ export default function DebugPage() {
   return (
     <div className="mx-auto max-w-[1800px] px-4 py-6">
       <div className="mb-4 flex items-baseline justify-between">
-        <h1 className="font-[family-name:var(--font-syne)] text-2xl font-bold text-slate-900">
+        <h1 className="tracking-tight text-2xl font-bold text-ink">
           Converter Debug View
         </h1>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-muted">
           See every flag, import, and line-level decision the converter made.
         </span>
       </div>

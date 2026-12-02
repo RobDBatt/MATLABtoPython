@@ -196,15 +196,16 @@ export function ConverterWidget({ exampleCode }: Props) {
   return (
     <div>
       {/* Tab bar */}
-      <div className="flex items-center gap-1 mb-0">
+      <div className="flex flex-wrap items-center gap-1">
         {(['paste', 'upload', 'batch'] as const).map((m) => (
           <button
             key={m}
             onClick={() => setMode(m)}
-            className={`px-4 py-1.5 text-sm rounded-t-md transition-colors ${
+            aria-pressed={mode === m}
+            className={`px-3 sm:px-4 py-1.5 text-sm rounded-t-sm transition-colors ${
               mode === m
-                ? 'bg-[#1b1e26] text-[#eef0f4] border border-b-0 border-[#2a2e3a]'
-                : 'text-[#5a5f6b] hover:text-[#9aa1ac]'
+                ? 'bg-panel-header text-accent border border-b-0 border-rule'
+                : 'text-muted hover:text-ink'
             }`}
           >
             {m === 'paste' ? 'Paste Code' : m === 'upload' ? 'Upload .m File' : 'Batch (Team)'}
@@ -213,7 +214,7 @@ export function ConverterWidget({ exampleCode }: Props) {
       </div>
 
       {mode === 'batch' && (
-        <div className="rounded-b-lg rounded-tr-lg border border-[#2a2e3a] bg-[#1b1e26] p-6">
+        <div className="rounded-b-sm rounded-tr-sm border border-rule bg-panel p-6">
           <BatchWidget />
           <ConsentToggle className="mt-3" />
         </div>
@@ -222,14 +223,14 @@ export function ConverterWidget({ exampleCode }: Props) {
       {mode !== 'batch' && (
         <>
           {/* Editor panels */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-[#2a2e3a] rounded-b-lg rounded-tr-lg overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-rule rounded-b-sm rounded-tr-sm overflow-hidden">
             {/* MATLAB input */}
-            <div className="relative border-b lg:border-b-0 lg:border-r border-[#2a2e3a]">
-              <div className="flex items-center justify-between px-4 py-2 bg-[#1b1e26] border-b border-[#2a2e3a]">
-                <span className="text-xs font-medium text-[#5a5f6b] uppercase tracking-wider font-[family-name:var(--font-jetbrains)]">
+            <div className="relative border-b lg:border-b-0 lg:border-r border-rule">
+              <div className="flex items-center justify-between px-4 py-2 bg-panel-header border-b border-rule">
+                <span className="text-xs font-medium text-muted uppercase tracking-wider font-mono">
                   {fileName ? fileName : 'MATLAB'}
                 </span>
-                <span className={`text-xs font-[family-name:var(--font-jetbrains)] ${lineCount > FREE_LINE_LIMIT && !hasPaidPlan ? 'text-[#ef4444]' : 'text-[#5a5f6b]'}`}>
+                <span className={`text-xs font-mono ${lineCount > FREE_LINE_LIMIT && !hasPaidPlan ? 'text-danger' : 'text-muted'}`}>
                   {lineCount} lines
                 </span>
               </div>
@@ -237,44 +238,45 @@ export function ConverterWidget({ exampleCode }: Props) {
               {mode === 'paste' ? (
                 <textarea
                   value={input}
+                  aria-label="MATLAB input"
                   onChange={e => { setInput(e.target.value); setFileName(null) }}
                   placeholder="Paste your MATLAB code here..."
-                  className="code-editor code-panel w-full h-64 lg:h-[400px] bg-[#0d1117] text-[#cbd5e1] px-4 py-3 focus:outline-none placeholder:text-[#5a5f6b]"
+                  className="code-editor code-panel w-full h-64 lg:h-[400px] bg-editor text-ink px-4 py-3 placeholder:text-muted"
                   spellCheck={false}
                 />
               ) : (
-                <div className="w-full h-64 lg:h-[400px] bg-[#0d1117] flex items-center justify-center">
+                <div className="w-full h-64 lg:h-[400px] bg-editor flex items-center justify-center">
                   {!isSignedIn || !hasPaidPlan ? (
                     <div className="text-center px-8">
-                      <div className="text-[#9aa1ac] text-sm mb-3">
+                      <div className="text-muted text-sm mb-3">
                         File upload requires a paid plan
                       </div>
                       <a
                         href={isSignedIn ? '/pricing' : '/sign-up?redirect_url=/pricing'}
                         onClick={() => logClientEvent('upgrade_clicked', !!isSignedIn)}
-                        className="px-4 py-2 bg-[#d9662b] text-white text-sm rounded-lg hover:bg-[#b8541f] transition-colors"
+                        className="px-4 py-2 bg-accent text-white text-sm rounded-sm hover:bg-accent-hover transition-colors"
                       >
                         {isSignedIn ? 'View plans' : 'Sign up to upgrade'}
                       </a>
                     </div>
                   ) : fileName ? (
                     <div className="text-center px-8">
-                      <div className="text-[#10b981] text-sm mb-1">{fileName}</div>
-                      <div className="text-[#5a5f6b] text-xs mb-4">{lineCount} lines loaded</div>
+                      <div className="text-success text-sm mb-1">{fileName}</div>
+                      <div className="text-muted text-xs mb-4">{lineCount} lines loaded</div>
                       <button
                         onClick={() => { setInput(''); setFileName(null); if (fileInputRef.current) fileInputRef.current.value = '' }}
-                        className="text-xs text-[#5a5f6b] hover:text-[#9aa1ac] transition-colors"
+                        className="text-xs text-muted hover:text-ink transition-colors"
                       >
                         Remove file
                       </button>
                     </div>
                   ) : (
                     <label className="cursor-pointer text-center px-8">
-                      <div className="border-2 border-dashed border-[#3a3f4d] rounded-lg px-12 py-8 hover:border-[#d9662b]/50 transition-colors">
-                        <div className="text-[#9aa1ac] text-sm mb-1">
+                      <div className="border-2 border-dashed border-rule-strong rounded-sm px-12 py-8 hover:border-accent/50 transition-colors">
+                        <div className="text-muted text-sm mb-1">
                           Drop a .m file here or click to browse
                         </div>
-                        <div className="text-[#5a5f6b] text-xs">
+                        <div className="text-muted text-xs">
                           Accepts .m files only
                         </div>
                       </div>
@@ -293,43 +295,43 @@ export function ConverterWidget({ exampleCode }: Props) {
 
             {/* Python output */}
             <div className="relative">
-              <div className="flex items-center justify-between px-4 py-2 bg-[#1b1e26] border-b border-[#2a2e3a]">
-                <span className="text-xs font-medium text-[#5a5f6b] uppercase tracking-wider font-[family-name:var(--font-jetbrains)]">
+              <div className="flex items-center justify-between px-4 py-2 bg-panel-header border-b border-rule">
+                <span className="text-xs font-medium text-muted uppercase tracking-wider font-mono">
                   Python
                 </span>
                 {result && !result.truncated && (
                   <div className="flex items-center gap-3">
                     <button
                       onClick={handleCopy}
-                      className="text-xs text-[#9aa1ac] hover:text-[#eef0f4] transition-colors"
+                      className="text-xs text-muted hover:text-ink transition-colors"
                     >
                       {copied ? '✓ Copied' : 'Copy'}
                     </button>
                     <button
                       onClick={handleDownload}
-                      className="text-xs text-[#d9662b] hover:text-[#e8935f] transition-colors"
+                      className="text-xs text-accent hover:text-accent-hover transition-colors"
                     >
                       Download .py
                     </button>
                   </div>
                 )}
               </div>
-              <pre className="code-editor code-panel w-full h-64 lg:h-[400px] bg-[#0d1117] text-[#cbd5e1] px-4 py-3 overflow-auto whitespace-pre">
+              <pre className="code-editor code-panel w-full h-64 lg:h-[400px] bg-editor text-ink px-4 py-3 overflow-auto whitespace-pre">
                 {result?.python || (
-                  <span className="text-[#5a5f6b]">
+                  <span className="text-muted">
                     Python output will appear here...
                   </span>
                 )}
               </pre>
               {result?.truncated && (
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/90 to-transparent flex flex-col items-center justify-end pb-4">
-                  <p className="text-xs text-[#9aa1ac] mb-2">
+                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-editor via-editor/90 to-transparent flex flex-col items-center justify-end pb-4">
+                  <p className="text-xs text-muted mb-2">
                     Showing the first {result.python.split('\n').length} of {(result.totalLines ?? 0).toLocaleString()} lines
                   </p>
                   <Link
                     href="/pricing"
                     onClick={() => { logClientEvent('upgrade_clicked', !!isSignedIn); track('preview_unlock_click', { from: 'output' }) }}
-                    className="px-4 py-2 bg-[#d9662b] text-white text-sm font-medium rounded-lg hover:bg-[#b8541f] transition-colors"
+                    className="px-4 py-2 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
                   >
                     Unlock the full file →
                   </Link>
@@ -346,9 +348,9 @@ export function ConverterWidget({ exampleCode }: Props) {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="px-3 py-1.5 border border-[#3a3f4d] rounded bg-[#15171d] text-[#eef0f4] placeholder:text-[#5a5f6b] w-56 focus:outline-none focus:ring-1 focus:ring-[#d9662b]"
+                className="px-3 py-1.5 border border-rule-strong rounded bg-paper text-ink placeholder:text-muted w-56 focus:outline-none focus:ring-1 focus:ring-accent"
               />
-              <span className="text-xs text-[#5a5f6b]">Email required for free conversions</span>
+              <span className="text-xs text-muted">Email required for free conversions</span>
             </div>
           )}
 
@@ -357,33 +359,33 @@ export function ConverterWidget({ exampleCode }: Props) {
             <button
               onClick={handleConvert}
               disabled={loading || !input.trim() || (!isSignedIn && !emailValid)}
-              className="px-6 py-2.5 bg-[#d9662b] text-white text-sm font-medium rounded-lg hover:bg-[#b8541f] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-2.5 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {loading ? 'Converting...' : 'Convert →'}
             </button>
             <button
               onClick={handleClear}
-              className="px-4 py-2.5 text-[#5a5f6b] text-sm hover:text-[#9aa1ac] transition-colors"
+              className="px-4 py-2.5 text-muted text-sm hover:text-muted transition-colors"
             >
               Clear
             </button>
             {!input && mode === 'paste' && (
               <button
                 onClick={handleLoadExample}
-                className="px-4 py-2.5 text-[#5a5f6b] text-sm hover:text-[#9aa1ac] transition-colors"
+                className="px-4 py-2.5 text-muted text-sm hover:text-muted transition-colors"
               >
                 Load example
               </button>
             )}
             {!result && overFreeLimit && mode === 'paste' && (
-              <span className="text-xs text-[#9aa1ac]">
+              <span className="text-xs text-muted">
                 {/* A template literal, not JSX text: the build dropped the space
                     after {FREE_LINE_LIMIT} and rendered "Over 50lines". */}
                 {`Over ${FREE_LINE_LIMIT} lines: you'll get the full compatibility report and a preview of the Python.`}
               </span>
             )}
             {result && (
-              <span className="ml-auto text-xs text-[#5a5f6b] font-[family-name:var(--font-jetbrains)]">
+              <span className="ml-auto text-xs text-muted font-mono">
                 {result.processingMs}ms
               </span>
             )}
@@ -394,7 +396,7 @@ export function ConverterWidget({ exampleCode }: Props) {
 
           {/* Error */}
           {error && (
-            <div className="mt-4 px-4 py-3 border-l-4 border-[#ef4444] bg-[#1a0000] text-[#ef4444] text-sm rounded-r-lg">
+            <div className="mt-4 px-4 py-3 border-l-4 border-danger bg-danger-soft text-danger text-sm rounded-r-lg">
               {error}
             </div>
           )}
@@ -409,12 +411,12 @@ export function ConverterWidget({ exampleCode }: Props) {
           {/* Preview of an over-limit file: the whole file was converted and
               the report below covers all of it; only the Python is cut. */}
           {result?.truncated && (
-            <div className="mt-4 rounded-lg border border-[#d9662b]/40 bg-[#1b1e26] px-4 py-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
+            <div className="mt-4 rounded-sm border border-accent/40 bg-panel px-4 py-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
               <div className="text-sm">
-                <div className="text-[#eef0f4] font-medium">
+                <div className="text-ink font-medium">
                   Your whole file converted. This is a preview.
                 </div>
-                <div className="mt-1 text-[#9aa1ac]">
+                <div className="mt-1 text-muted">
                   The report below covers all {lineCount.toLocaleString()} lines. Individual Pro unlocks the full
                   Python and the .py download, for files up to 5,000 lines.
                   {!isSignedIn && ' Previews don\'t use your free conversion.'}
@@ -423,7 +425,7 @@ export function ConverterWidget({ exampleCode }: Props) {
               <Link
                 href="/pricing"
                 onClick={() => { logClientEvent('upgrade_clicked', !!isSignedIn); track('preview_unlock_click', { from: 'panel' }) }}
-                className="mt-3 sm:mt-0 inline-block shrink-0 px-5 py-2.5 bg-[#d9662b] text-white text-sm font-medium rounded-lg hover:bg-[#b8541f] transition-colors"
+                className="mt-3 sm:mt-0 inline-block shrink-0 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
               >
                 See plans →
               </Link>
@@ -438,11 +440,11 @@ export function ConverterWidget({ exampleCode }: Props) {
                 sub="Get the changelog the moment conversion history, batch mode, and 500-line files ship — plus a weekly MATLAB→Python migration tip. No spam, unsubscribe any time."
                 cta="Keep me posted"
               />
-              <p className="mt-2 text-center text-xs text-[#5a5f6b]">
+              <p className="mt-2 text-center text-xs text-muted">
                 or{' '}
                 <Link
                   href="/sign-up?redirect_url=/convert"
-                  className="text-[#d9662b] hover:text-[#e8935f] transition-colors"
+                  className="text-accent hover:text-accent-hover transition-colors"
                 >
                   create a free account
                 </Link>{' '}
@@ -470,31 +472,31 @@ function ConversionStats({ result, inputLines }: { result: ConversionResult; inp
 
   return (
     <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div className="bg-[#1b1e26] border border-[#2a2e3a] rounded-lg px-3 py-2.5">
-        <div className="text-[#10b981] font-[family-name:var(--font-jetbrains)] text-lg font-bold">
+      <div className="bg-panel border border-rule rounded-sm px-3 py-2.5">
+        <div className="text-success font-mono text-lg font-bold">
           {report.conversionRate}%
         </div>
-        <div className="text-[#5a5f6b] text-xs">Converted cleanly</div>
+        <div className="text-muted text-xs">Converted cleanly</div>
       </div>
-      <div className="bg-[#1b1e26] border border-[#2a2e3a] rounded-lg px-3 py-2.5">
-        <div className="text-[#d9662b] font-[family-name:var(--font-jetbrains)] text-lg font-bold">
+      <div className="bg-panel border border-rule rounded-sm px-3 py-2.5">
+        <div className="text-accent font-mono text-lg font-bold">
           ~{hoursSaved}h
         </div>
-        <div className="text-[#5a5f6b] text-xs">Dev time saved</div>
+        <div className="text-muted text-xs">Dev time saved</div>
       </div>
-      <div className="bg-[#1b1e26] border border-[#2a2e3a] rounded-lg px-3 py-2.5">
-        <div className="text-[#eef0f4] font-[family-name:var(--font-jetbrains)] text-lg font-bold">
+      <div className="bg-panel border border-rule rounded-sm px-3 py-2.5">
+        <div className="text-ink font-mono text-lg font-bold">
           {reviewItems > 0 ? `~${Math.round(reviewMinutes / 60 * 10) / 10}h` : '0h'}
         </div>
-        <div className="text-[#5a5f6b] text-xs">
+        <div className="text-muted text-xs">
           {reviewItems > 0 ? `${reviewItems} items to review` : 'Nothing to review'}
         </div>
       </div>
-      <div className="bg-[#1b1e26] border border-[#2a2e3a] rounded-lg px-3 py-2.5">
-        <div className="text-[#eef0f4] font-[family-name:var(--font-jetbrains)] text-lg font-bold">
+      <div className="bg-panel border border-rule rounded-sm px-3 py-2.5">
+        <div className="text-ink font-mono text-lg font-bold">
           {processingMs < 1000 ? `${Math.round(processingMs)}ms` : `${(processingMs / 1000).toFixed(1)}s`}
         </div>
-        <div className="text-[#5a5f6b] text-xs">Processing time</div>
+        <div className="text-muted text-xs">Processing time</div>
       </div>
     </div>
   )
@@ -520,40 +522,41 @@ function CompatibilityReport({ report }: { report: ConversionResult['report'] })
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className="mt-4 border border-[#2a2e3a] rounded-lg overflow-hidden">
+    <div className="mt-4 border border-rule rounded-sm overflow-hidden">
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between px-4 py-3 bg-[#1b1e26] hover:bg-[#232733] transition-colors"
+        aria-expanded={expanded}
+        className="w-full flex items-center justify-between px-4 py-3 bg-panel hover:bg-panel-header transition-colors"
       >
         <div className="flex items-center gap-4 text-sm">
-          <span className="text-[#10b981]">
+          <span className="text-success">
             {report.convertedCount} converted
           </span>
           {report.flaggedCount > 0 && (
-            <span className="text-[#f59e0b]">
+            <span className="text-warning">
               {report.flaggedCount} flagged
             </span>
           )}
           {report.unsupportedCount > 0 && (
-            <span className="text-[#ef4444]">
+            <span className="text-danger">
               {report.unsupportedCount} unsupported
             </span>
           )}
-          <span className="text-[#5a5f6b]">
+          <span className="text-muted">
             {report.conversionRate}% converted
           </span>
         </div>
-        <span className="text-[#5a5f6b] text-xs">
+        <span className="text-muted text-xs">
           {expanded ? 'Hide' : 'Show'} details
         </span>
       </button>
 
       {expanded && (
-        <div className="px-4 py-3 space-y-3 text-sm bg-[#15171d]">
+        <div className="px-4 py-3 space-y-3 text-sm bg-paper">
           {report.detectedToolboxes.length > 0 && (
             <div>
-              <span className="text-[#5a5f6b]">Detected toolboxes: </span>
-              <span className="text-[#9aa1ac]">
+              <span className="text-muted">Detected toolboxes: </span>
+              <span className="text-muted">
                 {report.detectedToolboxes.join(', ')}
               </span>
             </div>
@@ -561,25 +564,25 @@ function CompatibilityReport({ report }: { report: ConversionResult['report'] })
 
           {report.imports.length > 0 && (
             <div>
-              <span className="text-[#5a5f6b]">Imports added: </span>
-              <span className="text-[#e8935f] font-[family-name:var(--font-jetbrains)] text-xs">
+              <span className="text-muted">Imports added: </span>
+              <span className="text-accent font-mono text-xs">
                 {report.imports.join(', ')}
               </span>
             </div>
           )}
 
           {report.flags.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-[#2a2e3a]">
+            <div className="space-y-2 pt-2 border-t border-rule">
               {groupFlags(report.flags).map((group, i) => (
                 <div key={i} className="flex items-start gap-2 text-xs">
                   <FlagBadge type={group.type} />
                   <div>
-                    <span className="text-[#5a5f6b]">
+                    <span className="text-muted">
                       {group.lines.length === 1
                         ? `Line ${group.lines[0]}: `
                         : `Lines ${group.lines.join(', ')}: `}
                     </span>
-                    <span className="text-[#9aa1ac]">{group.message}</span>
+                    <span className="text-muted">{group.message}</span>
                   </div>
                 </div>
               ))}
@@ -593,11 +596,11 @@ function CompatibilityReport({ report }: { report: ConversionResult['report'] })
 
 function FlagBadge({ type }: { type: string }) {
   const styles: Record<string, string> = {
-    WARNING: 'bg-[#78450a]/30 text-[#f59e0b] border border-[#78450a]',
-    INDEX:   'bg-[#3b1f6e]/30 text-[#a78bfa] border border-[#3b1f6e]',
-    TOOLBOX: 'bg-[#1e3a5f]/30 text-[#60a5fa] border border-[#1e3a5f]',
-    TODO:    'bg-[#2a2e3a]/50 text-[#9aa1ac] border border-[#3a3f4d]',
-    UNSUPPORTED: 'bg-[#3b0f0f]/30 text-[#ef4444] border border-[#3b0f0f]',
+    WARNING: 'bg-warning-soft text-warning border border-warning',
+    INDEX:   'bg-index/10 text-index border border-index',
+    TOOLBOX: 'bg-highlight text-accent border border-accent',
+    TODO:    'bg-rule/50 text-muted border border-rule-strong',
+    UNSUPPORTED: 'bg-danger-soft text-danger border border-danger',
   }
 
   return (
