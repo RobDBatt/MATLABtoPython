@@ -10,6 +10,7 @@ import { ConsentToggle } from '@/components/ConsentToggle'
 import { EmailCapture } from '@/components/email-capture'
 import { telemetryFields, logClientEvent } from '@/lib/telemetry/client'
 import { CONSENT_VERSION } from '@/lib/telemetry/types'
+import { isJustPaid, unlockCta } from '@/lib/post-checkout'
 
 const FREE_LINE_LIMIT = 50
 
@@ -24,9 +25,16 @@ interface Props {
 }
 
 export function ConverterWidget({ exampleCode }: Props) {
-  const { isSignedIn, user } = useUser()
+  const { isSignedIn, isLoaded, user } = useUser()
   const plan = (user?.publicMetadata as Record<string, unknown>)?.plan as string | undefined
   const hasPaidPlan = plan === 'pro' || plan === 'team'
+
+  // A guest buyer comes back from Stripe signed out; their plan is on the
+  // account for the email they gave at checkout. Until they sign in, every
+  // unlock button must say so rather than ask them to pay again.
+  const [justPaid, setJustPaid] = useState(false)
+  useEffect(() => { setJustPaid(isJustPaid(window.location.search)) }, [])
+  const cta = unlockCta({ justPaid, isLoaded, isSignedIn })
 
   const [mode, setMode] = useState<'paste' | 'upload' | 'batch'>('paste')
   const [input, setInput] = useState('')
@@ -249,14 +257,16 @@ export function ConverterWidget({ exampleCode }: Props) {
                   {!isSignedIn || !hasPaidPlan ? (
                     <div className="text-center px-8">
                       <div className="text-muted text-sm mb-3">
-                        File upload requires a paid plan
+                        {cta.paidSignIn
+                          ? 'Payment received. Sign in to use file upload.'
+                          : 'File upload requires a paid plan'}
                       </div>
                       <a
-                        href={isSignedIn ? '/pricing' : '/sign-up?redirect_url=/pricing'}
-                        onClick={() => logClientEvent('upgrade_clicked', !!isSignedIn)}
+                        href={cta.paidSignIn ? cta.href : isSignedIn ? '/pricing' : '/sign-up?redirect_url=/pricing'}
+                        onClick={() => cta.paidSignIn ? track('paid_signin_click', { from: 'upload' }) : logClientEvent('upgrade_clicked', !!isSignedIn)}
                         className="px-4 py-2 bg-accent text-white text-sm rounded-sm hover:bg-accent-hover transition-colors"
                       >
-                        {isSignedIn ? 'View plans' : 'Sign up to upgrade'}
+                        {cta.paidSignIn ? 'Sign in' : isSignedIn ? 'View plans' : 'Sign up to upgrade'}
                       </a>
                     </div>
                   ) : fileName ? (
@@ -329,11 +339,14 @@ export function ConverterWidget({ exampleCode }: Props) {
                     Showing the first {result.python.split('\n').length} of {(result.totalLines ?? 0).toLocaleString()} lines
                   </p>
                   <Link
-                    href="/pricing"
-                    onClick={() => { logClientEvent('upgrade_clicked', !!isSignedIn); track('preview_unlock_click', { from: 'output' }) }}
+                    href={cta.href}
+                    onClick={() => {
+                      if (cta.paidSignIn) { track('paid_signin_click', { from: 'output' }); return }
+                      logClientEvent('upgrade_clicked', !!isSignedIn); track('preview_unlock_click', { from: 'output' })
+                    }}
                     className="px-4 py-2 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
                   >
-                    Unlock the full file →
+                    {cta.label}
                   </Link>
                 </div>
               )}
@@ -417,17 +430,29 @@ export function ConverterWidget({ exampleCode }: Props) {
                   Your whole file converted. This is a preview.
                 </div>
                 <div className="mt-1 text-muted">
-                  The report below covers all {lineCount.toLocaleString()} lines. Individual Pro unlocks the full
-                  Python and the .py download, for files up to 5,000 lines.
-                  {!isSignedIn && ' Previews don\'t use your free conversion.'}
+                  {cta.paidSignIn ? (
+                    <>
+                      Your payment went through. Sign in with the email you gave at checkout (we send
+                      a code to it) and the full Python unlocks. You don&apos;t need to pay again.
+                    </>
+                  ) : (
+                    <>
+                      The report below covers all {lineCount.toLocaleString()} lines. Individual Pro unlocks the full
+                      Python and the .py download, for files up to 5,000 lines.
+                      {!isSignedIn && ' Previews don\'t use your free conversion.'}
+                    </>
+                  )}
                 </div>
               </div>
               <Link
-                href="/pricing"
-                onClick={() => { logClientEvent('upgrade_clicked', !!isSignedIn); track('preview_unlock_click', { from: 'panel' }) }}
+                href={cta.href}
+                onClick={() => {
+                  if (cta.paidSignIn) { track('paid_signin_click', { from: 'panel' }); return }
+                  logClientEvent('upgrade_clicked', !!isSignedIn); track('preview_unlock_click', { from: 'panel' })
+                }}
                 className="mt-3 sm:mt-0 inline-block shrink-0 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-sm hover:bg-accent-hover transition-colors"
               >
-                See plans →
+                {cta.paidSignIn ? 'Sign in →' : 'See plans →'}
               </Link>
             </div>
           )}
